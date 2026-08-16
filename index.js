@@ -1,40 +1,44 @@
-﻿import { readFileSync, writeFileSync, existsSync } from "fs";
+﻿import { readFileSync, writeFileSync } from "fs";
+import { Command } from "commander";
 
 const EXPENSES_FILE = "expenses.json";
 
-function saveExpenses(expense) {
-  let expenses = [];
-
-  // Файл есть — читаем и парсим. Пустой/битый файл = начинаем с []
-  if (existsSync(EXPENSES_FILE)) {
-    const raw = readFileSync(EXPENSES_FILE, "utf8").trim();
-    if (raw) {
-      expenses = JSON.parse(raw);
-    }
+function loadExpenses() {
+  try {
+    const raw = readFileSync(EXPENSES_FILE, "utf8");
+    return JSON.parse(raw);
+  } catch {
+    return [];
   }
+}
 
+function saveExpense(expense) {
+  const expenses = loadExpenses();
   expenses.push(expense);
   writeFileSync(EXPENSES_FILE, JSON.stringify(expenses, null, 2), "utf8");
   console.log(`Сохранено. Всего записей: ${expenses.length}`);
 }
 
-saveExpenses({
-  date: "2026-08-12",
-  amount: 13.0,
-  category: "food",
-  note: "обед",
-});
+const program = new Command();
 
-saveExpenses({
-  date: "2026-08-13",
-  amount: 45.5,
-  category: "transport",
-  note: "такси",
-});
+program
+  .name("cli-tracker")
+  .description("CLI-трекер расходов");
 
-saveExpenses({
-  date: "2026-08-14",
-  amount: 9.99,
-  category: "food",
-  note: "кофе",
-});
+program
+  .command("add")
+  .description("Добавить расход")
+  .requiredOption("--amount <number>", "сумма расхода")
+  .requiredOption("--category <name>", "категория")
+  .option("--note <text>", "заметка")
+  .action((options) => {
+    const expense = {
+      date: new Date().toISOString().slice(0, 10),
+      amount: Number(options.amount),
+      category: options.category,
+      note: options.note ?? "",
+    };
+    saveExpense(expense);
+  });
+
+program.parse(process.argv);

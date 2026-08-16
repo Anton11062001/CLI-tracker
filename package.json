@@ -10,5 +10,9 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "docx": "^9.7.1"
+  }
 }

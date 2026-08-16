@@ -88,5 +88,47 @@
     "amount": 9.99,
     "category": "food",
     "note": "кофе"
+  },
+  {
+    "date": "2026-08-16",
+    "amount": 150,
+    "category": "food",
+    "note": "обед"
+  },
+  {
+    "date": "2026-08-16",
+    "amount": 45.5,
+    "category": "transport",
+    "note": "такси"
+  },
+  {
+    "date": "2026-08-16",
+    "amount": 9.99,
+    "category": "food",
+    "note": ""
+  },
+  {
+    "date": "2026-08-16",
+    "amount": 150,
+    "category": "food",
+    "note": "обед"
+  },
+  {
+    "date": "2026-08-16",
+    "amount": 150,
+    "category": "food",
+    "note": "обед"
+  },
+  {
+    "date": "2026-08-16",
+    "amount": 150,
+    "category": "food",
+    "note": "обед"
+  },
+  {
+    "date": "2026-08-16",
+    "amount": 150,
+    "category": "food",
+    "note": "обед"
   }
 ]
