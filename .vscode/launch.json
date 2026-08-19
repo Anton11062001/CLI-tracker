@@ -6,6 +6,15 @@
       "request": "launch",
       "name": "Debug: node index.js add",
       "program": "${workspaceFolder}/index.js",
+      "args": ["add", "--amount", "150", "--category", "food", "--note", "обед"],
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug: node index.js list",
+      "program": "${workspaceFolder}/index.js",
+      "args": ["list"],
       "console": "integratedTerminal"
     },
     {

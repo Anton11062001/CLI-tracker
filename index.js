@@ -34,11 +34,19 @@ program
   .action((options) => {
     const expense = {
       date: new Date().toISOString().slice(0, 10),
-      amount: Number(options.amount),
+      amount: Number(options.amount ?? 0),
       category: options.category,
       note: options.note ?? "",
     };
     saveExpense(expense);
   });
 
+program
+  .command("list")
+  .description("Список расходов")
+  .action(() => {
+    const expenses = loadExpenses();
+    console.log(expenses);
+  });
+ 
 program.parse(process.argv);
