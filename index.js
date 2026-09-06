@@ -1,7 +1,10 @@
 ﻿import { Command } from "commander";
 import { addExpense, listExpenses, totalExpenses } from "./commands.js";
+import { initDatabase } from "./database.js";
 
 const program = new Command();
+
+initDatabase();
 
 program
   .name("cli-tracker")
